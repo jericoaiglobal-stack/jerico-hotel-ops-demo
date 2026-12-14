@@ -160,4 +160,50 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)pause
 </style>
 <style id="rot">.hero .vgrid{grid-template-columns:repeat(3,1fr)!important}.hero .vt.card:nth-child(n+7){display:none!important}.hero .vt video{transition:opacity .6s}.hero .vt video.fade{opacity:0}</style>
 <script id="rotjs">(function(){var all=[1,2,3,4,5,6,7,8].map(function(i){return'media/t'+i+'.mp4'});var v=[].slice.call(document.querySelectorAll('.hero .vt video')).slice(0,6);var k=0;setInterval(function(){var cur=v.map(function(x){return x.getAttribute('src')});var free=all.filter(function(s){return cur.indexOf(s)<0});if(!free.length)return;var t=v[k%6];k+=4;var n=free[Math.floor(Math.random()*free.length)];t.classList.add('fade');setTimeout(function(){t.src=n;t.play&&t.play().catch(function(){});t.classList.remove('fade')},600)},2500)})();</script>
+<style>
+.ops input,.ops select,.ops textarea{background:rgba(255,255,255,.08);border:1px solid rgba(245,215,122,.5);color:#fff;border-radius:10px;padding:8px 10px;margin:4px 6px 4px 0;font:inherit}
+.ops select option{background:#3a0f14}.ops .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.flh{grid-column:1/-1;color:#f5d77a;text-shadow:0 0 12px #d4af37;font-weight:700;margin-top:14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:99}.modal.on{display:flex}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1100px;margin:30px auto;padding:0 16px}
+</style>
+<script>
+(function(){
+var K='jho_v1',D=JSON.parse(localStorage.getItem(K)||'null')||{floors:[{f:1,n:50,s:101},{f:2,n:50,s:201}],st:{},tk:[{id:1,r:'214',t:'maint',p:'Sürgős',d:'Csöpög a csap',by:'Recepció',s:'Új'},{id:2,r:'105',t:'clean',p:'Normál',d:'Távozó vendég – teljes takarítás',by:'Diszpécser',s:'Új'}]};
+function sv(){localStorage.setItem(K,JSON.stringify(D))}
+var ST=[['dirty','Piszkos'],['prog','Takarítás alatt'],['done','Kész'],['ok','Ellenőrzött'],['ooo','Nem kiadható']];
+var TY={clean:'🧹 Takarítás',maint:'🔧 Karbantartás',other:'📌 Egyéb'};
+function rooms(){var a=[];D.floors.forEach(function(x){for(var i=0;i<x.n;i++)a.push(String(x.s+i))});return a}
+function board(){var h='',c={dirty:0,prog:0,done:0,ok:0,ooo:0};D.floors.forEach(function(x){h+='<div class="flh">'+x.f+'. emelet · '+x.n+' szoba</div>';for(var i=0;i<x.n;i++){var r=String(x.s+i),k=D.st[r]||0;c[ST[k][0]]++;h+='<div class="card room" onclick="JHO.cyc(\''+r+'\')"><div class="n">'+r+'</div><span class="tag '+ST[k][0]+'">'+ST[k][1]+'</span></div>'}});document.getElementById('rooms').innerHTML=h;var n=document.querySelectorAll('.sec')[0].querySelectorAll('.stats .num');if(n.length>=4){n[0].textContent=c.dirty;n[1].textContent=c.prog;n[2].textContent=c.done+c.ok;n[3].textContent=D.tk.filter(function(t){return t.t!='clean'&&t.s!='Kész'}).length}}
+function card(t,btn){return '<div class="card tk"><div><b>'+t.r+'</b> – '+t.d+'<br><span class="pr">'+TY[t.t]+' · ● '+t.p+' · '+t.by+'</span></div><div><span class="tag '+(t.s=='Kész'?'done':t.s=='Folyamatban'?'prog':'dirty')+'">'+t.s+'</span> '+btn+'</div></div>'}
+function act(t){return t.s=='Kész'?'':'<button class="btn" onclick="JHO.nx('+t.id+')">'+(t.s=='Új'?'Kezdés':'Kész ✓')+'</button>'}
+function lists(){var S=document.querySelectorAll('.sec');
+S[2].innerHTML='<h2>Feladataim – Housekeeping</h2>'+(D.tk.filter(function(t){return t.t=='clean'}).map(function(t){return card(t,act(t))}).join('')||'<p>Nincs feladat.</p>');
+S[1].innerHTML='<h2>Hibajegyek – Services</h2>'+(D.tk.filter(function(t){return t.t!='clean'}).map(function(t){return card(t,act(t))}).join('')||'<p>Nincs hibajegy.</p>');
+S[4].innerHTML='<h2>Munkáim – Karbantartó</h2>'+(D.tk.filter(function(t){return t.t!='clean'&&t.s!='Kész'}).map(function(t){return card(t,act(t))}).join('')||'<p>Nincs nyitott munka.</p>');
+var fo=document.getElementById('foList');if(fo)fo.innerHTML=D.tk.slice().reverse().map(function(t){return card(t,'<select onchange="JHO.ss('+t.id+',this.value)">'+['Új','Folyamatban','Kész'].map(function(s){return '<option'+(s==t.s?' selected':'')+'>'+s+'</option>'}).join('')+'</select><button class="btn" onclick="JHO.del('+t.id+')">✕</button>')}).join('');
+var fl=document.getElementById('flList');if(fl)fl.innerHTML=D.floors.map(function(x,i){return '<div class="row card"><b>'+x.f+'. emelet</b> Szobák: <input type="number" min="1" max="300" value="'+x.n+'" onchange="JHO.fe('+i+',\'n\',this.value)"> Kezdő szám: <input type="number" value="'+x.s+'" onchange="JHO.fe('+i+',\'s\',this.value)"><button class="btn" onclick="JHO.fd('+i+')">Törlés</button></div>'}).join('');
+var rs=document.getElementById('tkR');if(rs)rs.innerHTML=rooms().map(function(r){return '<option>'+r+'</option>'}).join('');
+board()}
+window.JHO={cyc:function(r){D.st[r]=((D.st[r]||0)+1)%5;sv();board()},
+nx:function(id){D.tk.forEach(function(t){if(t.id==id)t.s=t.s=='Új'?'Folyamatban':'Kész'});sv();lists()},
+ss:function(id,v){D.tk.forEach(function(t){if(t.id==id)t.s=v});sv();lists()},
+del:function(id){D.tk=D.tk.filter(function(t){return t.id!=id});sv();lists()},
+fe:function(i,k,v){D.floors[i][k]=Math.max(1,parseInt(v)||1);sv();lists()},
+fd:function(i){D.floors.splice(i,1);D.floors.forEach(function(x,j){x.f=j+1});sv();lists()},
+fa:function(){var f=D.floors.length+1;D.floors.push({f:f,n:+document.getElementById('nfN').value||50,s:f*100+1});sv();lists()},
+add:function(){var d=document.getElementById('tkD').value.trim();if(!d){alert('Írd be a leírást');return}D.tk.push({id:Date.now(),r:document.getElementById('tkR').value,t:document.getElementById('tkT').value,p:document.getElementById('tkP').value,d:d,by:document.getElementById('tkB').value,s:'Új'});document.getElementById('tkD').value='';sv();lists()}};
+// front office team
+var tm=document.querySelector('.teams');tm.insertAdjacentHTML('beforeend','<button id="tFO" class="team" onclick="TM(\'fo\')">🛎️ RECEPCIÓ · VEZETÉS</button>');
+var nv=document.querySelector('nav');nv.insertAdjacentHTML('beforeend','<button class="fo hidden" onclick="S(5,this)">Feladat kiadása</button><button class="fo hidden" onclick="S(6,this)">Szobák beállítása</button>');
+document.querySelector('main').insertAdjacentHTML('beforeend','<div class="sec ops"><h2>Feladat / hibajegy kiadása</h2><div class="card"><div class="row">Ki adja: <select id="tkB"><option>Recepció</option><option>Diszpécser</option><option>Vezető</option></select> Szoba: <select id="tkR"></select> Típus: <select id="tkT"><option value="clean">🧹 Takarítás → Housekeeping</option><option value="maint">🔧 Karbantartás → Services</option><option value="other">📌 Egyéb → Services</option></select> Prioritás: <select id="tkP"><option>Normál</option><option>Magas</option><option>Sürgős</option></select></div><div class="row"><input id="tkD" style="flex:1;min-width:220px" placeholder="Leírás, pl. Extra törölköző, csöpög a csap…"><button class="btn" onclick="JHO.add()">+ Kiadás</button></div></div><h2>Összes feladat és hibajegy</h2><div id="foList"></div></div><div class="sec ops"><h2>Szobák beállítása emeletenként</h2><div id="flList"></div><div class="row card">Új emelet, szobák száma: <input id="nfN" type="number" value="50" min="1"><button class="btn" onclick="JHO.fa()">+ Emelet hozzáadása</button></div></div>');
+var oTM=window.TM;window.TM=function(t){document.getElementById('tFO').classList.toggle('on',t=='fo');document.querySelectorAll('nav .fo').forEach(function(e){e.classList.toggle('hidden',t!='fo')});if(t=='fo'){document.getElementById('tHK').classList.remove('on');document.getElementById('tSV').classList.remove('on');document.querySelectorAll('nav .hk,nav .sv').forEach(function(e){e.classList.add('hidden')});document.querySelector('nav .fo').click()}else oTM(t)};
+// CTAs
+document.body.insertAdjacentHTML('beforeend','<div class="modal" id="trial" onclick="if(event.target==this)this.classList.remove(\'on\')"><div class="card ops" style="max-width:420px;width:90%"><h2>Ingyenes próba – 1 hónap</h2><div id="trF"><input placeholder="Név" style="width:95%"><input placeholder="Szálloda neve" style="width:95%"><input placeholder="E-mail" style="width:95%"><div class="row"><button class="btn" onclick="document.getElementById(\'trF\').innerHTML=\'<p>Köszönjük! Hamarosan jelentkezünk.</p>\'">Kérem a próbát</button></div></div></div></div>');
+document.querySelector('main').insertAdjacentHTML('afterend','<section id="prices"><h2 style="text-align:center">Árak</h2><div class="plans"><div class="card"><h3>Start</h3><p>max. 50 szoba</p><div class="num">hamarosan</div></div><div class="card"><h3>Pro</h3><p>max. 200 szoba</p><div class="num">hamarosan</div></div><div class="card"><h3>Enterprise</h3><p>szállodaláncoknak</p><div class="num">egyedi</div></div></div></section>');
+var a=document.querySelectorAll('.ctas a');a[0].onclick=function(e){e.preventDefault();document.getElementById('trial').classList.add('on')};a[1].onclick=function(e){e.preventDefault();document.getElementById('prices').scrollIntoView({behavior:'smooth'})};
+lists();
+})();
+</script>
+
 </body></html>
