@@ -1,0 +1,49 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Jerico Hotel – Szobaszerviz</title>
+<style>
+body{margin:0;min-height:100vh;font-family:system-ui,Segoe UI,Arial,sans-serif;color:#fff;background:radial-gradient(circle at 20% 10%,#7a1f2b 0,transparent 45%),radial-gradient(circle at 85% 80%,#5b2a6e 0,transparent 45%),radial-gradient(circle at 60% 40%,#8a6a1f55 0,transparent 40%),#1c0709}
+.w{max-width:520px;margin:auto;padding:22px 16px 60px}
+h1{color:#f5d77a;text-shadow:0 0 18px #d4af37;text-align:center;margin:.2em 0}.sub{text-align:center;opacity:.85}
+.room{display:block;margin:14px auto;width:max-content;padding:8px 22px;border-radius:999px;border:1px solid #f5d77a;box-shadow:0 0 18px #d4af3788;font-size:1.3em;font-weight:700;color:#f5d77a}
+.card{background:rgba(255,255,255,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(245,215,122,.45);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.big button{font-size:1em;padding:16px 6px;border-radius:16px;border:1px solid #f5d77a;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(122,31,43,.5));color:#fff;box-shadow:0 0 16px #d4af3755;cursor:pointer}.big button span{display:block;font-size:2em}
+.big button.on{background:linear-gradient(160deg,#f5d77a,#b8891f);color:#2a0a0e;box-shadow:0 0 26px #f5d77a}
+.it{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(245,215,122,.2)}
+.q{display:flex;gap:8px;align-items:center}.q button{width:32px;height:32px;border-radius:50%;border:1px solid #f5d77a;background:transparent;color:#f5d77a;font-size:1.1em}
+textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.08);border:1px solid rgba(245,215,122,.5);color:#fff;border-radius:12px;padding:10px;font:inherit}
+.send{width:100%;margin-top:12px;padding:15px;border:0;border-radius:14px;font-size:1.1em;font-weight:700;background:linear-gradient(90deg,#f5d77a,#c9971f);color:#2a0a0e;box-shadow:0 0 24px #f5d77a99;cursor:pointer}
+.hide{display:none}.ok{text-align:center;font-size:1.2em}.lang{text-align:right}.lang select{background:#3a0f14;color:#fff;border:1px solid #f5d77a;border-radius:8px}
+</style></head><body><div class="w">
+<div class="lang"><select id="lg" onchange="L(this.value)"><option value="hu">🇭🇺 Magyar</option><option value="en">🇬🇧 English</option><option value="uk">🇺🇦 Українська</option><option value="es">🇪🇸 Español</option></select></div>
+<h1>JERICO HOTEL</h1><div class="sub" data-t="wel">Miben segíthetünk?</div><div class="room"><span data-t="rm">Szoba</span> <b id="rn"></b></div>
+<div class="card"><div class="big">
+<button id="b-clean" onclick="P('clean')"><span>🧹</span><b data-t="c">Takarítás</b></button>
+<button id="b-maint" onclick="P('maint')"><span>🔧</span><b data-t="m">Szerelő</b></button>
+<button id="b-room" onclick="P('room')"><span>☕</span><b data-t="r">Szobaszerviz</b></button></div></div>
+<div id="f-clean" class="card hide"><b data-t="c2">Mit kérsz?</b><div id="ocl"></div></div>
+<div id="f-maint" class="card hide"><b data-t="m2">Mi a probléma?</b><div id="omt"></div></div>
+<div id="f-room" class="card hide"><b data-t="r2">Menü – a szobába hozzuk</b><div id="menu"></div><div class="it"><b data-t="tot">Összesen</b><b id="tot">0 Ft</b></div></div>
+<div id="f-x" class="card hide"><textarea id="note" rows="3" data-tp="nt" placeholder="Megjegyzés (nem kötelező)"></textarea><button class="send" onclick="SEND()" data-t="snd">Kérés elküldése</button></div>
+<div id="done" class="card ok hide">✅ <span data-t="ok">Köszönjük! A kérésed megérkezett, kollégánk hamarosan érkezik.</span><br><br><button class="send" onclick="location.reload()" data-t="new">Új kérés</button></div>
+</div><script>
+var r=(new URLSearchParams(location.search).get('r'))||'101';document.getElementById('rn').textContent=r;
+var CL=['Teljes takarítás','Törölközőcsere','Ágyneműcsere','Extra párna / takaró','Pipereáru utántöltés','Kérem, most ne zavarjanak'];
+var MT=['Csöpög a csap / vízprobléma','Nem működik a klíma / fűtés','Világítás nem működik','TV / Wi-Fi hiba','Ajtó / zár probléma','Egyéb hiba'];
+var MN=[['☕ Eszpresszó',900],['☕ Cappuccino',1200],['🫖 Tea',800],['🥐 Croissant',900],['🍳 Reggeli tál',4500],['🥪 Szendvics',2900],['🍷 Pohár bor',2200],['💧 Ásványvíz',700]];
+var sel='',ch={},qt={};
+function opts(id,a){document.getElementById(id).innerHTML=a.map(function(x,i){return '<label class="it"><span>'+x+'</span><input type="checkbox" onchange="ch[\''+id+i+'\']=this.checked?\''+x+'\':0"></label>'}).join('')}
+opts('ocl',CL);opts('omt',MT);
+document.getElementById('menu').innerHTML=MN.map(function(m,i){return '<div class="it"><span>'+m[0]+'<br><small>'+m[1]+' Ft</small></span><div class="q"><button onclick="Q('+i+',-1)">–</button><b id="q'+i+'">0</b><button onclick="Q('+i+',1)">+</button></div></div>'}).join('');
+function Q(i,d){qt[i]=Math.max(0,(qt[i]||0)+d);document.getElementById('q'+i).textContent=qt[i];var t=0;for(var k in qt)t+=qt[k]*MN[k][1];document.getElementById('tot').textContent=t.toLocaleString('hu')+' Ft'}
+function P(t){sel=t;['clean','maint','room'].forEach(function(x){document.getElementById('f-'+x).classList.toggle('hide',x!=t);document.getElementById('b-'+x).classList.toggle('on',x==t)});document.getElementById('f-x').classList.remove('hide')}
+function SEND(){var it=[];if(sel=='room'){for(var k in qt)if(qt[k])it.push(qt[k]+'× '+MN[k][0])}else{var p=sel=='clean'?'ocl':'omt';for(var k in ch)if(ch[k]&&k.indexOf(p)==0)it.push(ch[k])}
+var n=document.getElementById('note').value.trim();if(n)it.push(n);if(!it.length){alert('Válassz legalább egy tételt');return}
+var K='jho_v1',D=JSON.parse(localStorage.getItem(K)||'null')||{floors:[{f:1,n:50,s:101},{f:2,n:50,s:201}],st:{},tk:[]};
+D.tk.push({id:Date.now(),r:r,t:sel,p:sel=='maint'?'Magas':'Normál',d:it.join(', '),by:'Vendég (QR)',s:'Új'});localStorage.setItem(K,JSON.stringify(D));
+document.querySelectorAll('.card').forEach(function(e){e.classList.add('hide')});document.getElementById('done').classList.remove('hide')}
+var T={en:{wel:'How can we help?',rm:'Room',c:'Cleaning',m:'Technician',r:'Room service',c2:'What do you need?',m2:"What's the problem?",r2:'Menu – delivered to your room',tot:'Total',snd:'Send request',ok:'Thank you! Your request has been received, a colleague is on the way.',new:'New request',nt:'Note (optional)'},
+uk:{wel:'Чим можемо допомогти?',rm:'Номер',c:'Прибирання',m:'Майстер',r:'Рум-сервіс',c2:'Що вам потрібно?',m2:'Яка проблема?',r2:'Меню – доставимо в номер',tot:'Разом',snd:'Надіслати запит',ok:'Дякуємо! Ваш запит отримано, колега скоро прийде.',new:'Новий запит',nt:'Примітка (необов’язково)'},
+es:{wel:'¿En qué podemos ayudarle?',rm:'Habitación',c:'Limpieza',m:'Técnico',r:'Servicio de habitaciones',c2:'¿Qué necesita?',m2:'¿Cuál es el problema?',r2:'Menú – se lo llevamos a la habitación',tot:'Total',snd:'Enviar solicitud',ok:'¡Gracias! Hemos recibido su solicitud, un compañero llegará pronto.',new:'Nueva solicitud',nt:'Nota (opcional)'}},HU={};
+document.querySelectorAll('[data-t]').forEach(function(e){HU[e.dataset.t]=e.textContent});HU.nt=document.getElementById('note').placeholder;
+function L(l){document.querySelectorAll('[data-t]').forEach(function(e){var k=e.dataset.t;e.textContent=l=='hu'?HU[k]:T[l][k]});document.getElementById('note').placeholder=l=='hu'?HU.nt:T[l].nt}
+</script></body></html>
