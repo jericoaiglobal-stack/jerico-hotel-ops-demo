@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Jerico Hotel Ops – demó</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 20% 0%,#5a1a22,#2a0c10 60%,#160608);color:#f3e6c8;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:linear-gradient(90deg,#6b1520,#8c1d2b);border-bottom:2px solid #d4af37}
+.logo{font-size:22px;letter-spacing:2px;color:#f5d77a}.logo b{color:#fff}
+select{background:#2a0c10;color:#f5d77a;border:1px solid #d4af37;border-radius:8px;padding:6px}
+nav{display:flex;gap:8px;padding:12px 24px;flex-wrap:wrap}nav button{background:rgba(255,255,255,.05);color:#f5d77a;border:1px solid #d4af37;border-radius:20px;padding:8px 16px;cursor:pointer;font-family:inherit}nav button.on{background:#d4af37;color:#2a0c10}
+main{padding:12px 24px 40px}h2{color:#f5d77a;border-left:4px solid #d4af37;padding-left:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.card{background:rgba(255,255,255,.06);backdrop-filter:blur(6px);border:1px solid #d4af37;border-radius:14px;padding:14px;box-shadow:0 0 18px rgba(212,175,55,.15)}
+.num{font-size:32px;color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.room{text-align:center}.room .n{font-size:24px;color:#fff}.tag{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:12px;font-size:12px;font-family:Arial}
+.dirty{background:#b3261e}.prog{background:#e0a020;color:#222}.done{background:#2e8b57}.ok{background:#d4af37;color:#222}.ooo{background:#555}
+.tk{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.pr{color:#ff8a80;font-family:Arial;font-size:12px}
+.btn{background:linear-gradient(#e9c95a,#b8902a);color:#2a0c10;border:0;border-radius:10px;padding:10px 18px;font-weight:bold;cursor:pointer}
+.sec{display:none}.sec.on{display:block}
+</style></head><body>
+<header><div class="logo"><b>JERICO</b> HOTEL OPS</div><select id="lang" onchange="L(this.value)"><option value="hu">Magyar</option><option value="en">English</option><option value="uk">Українська</option><option value="es">Español</option></select></header>
+<nav><button class="on" onclick="S(0,this)" data-t="board">Szobatábla</button><button onclick="S(1,this)" data-t="tickets">Hibajegyek</button><button onclick="S(2,this)" data-t="mine">Feladataim</button><button onclick="S(3,this)" data-t="report">Riport</button></nav>
+<main>
+<div class="sec on"><div class="stats"><div class="card"><div data-t="dirty">Piszkos</div><div class="num">7</div></div><div class="card"><div data-t="prog">Takarítás alatt</div><div class="num">4</div></div><div class="card"><div data-t="done">Kész</div><div class="num">9</div></div><div class="card"><div data-t="open">Nyitott hiba</div><div class="num">3</div></div></div>
+<h2 data-t="board">Szobatábla</h2><div class="grid" id="rooms"></div></div>
+<div class="sec"><h2 data-t="tickets">Hibajegyek</h2>
+<div class="card tk"><div><b>214</b> – Csöpög a csap<br><span class="pr">● Sürgős · Kovács P.</span></div><span class="tag prog">Folyamatban</span></div>
+<div class="card tk"><div><b>305</b> – Nem hűt a klíma<br><span class="pr">● Magas · Nincs kiosztva</span></div><span class="tag dirty">Új</span></div>
+<div class="card tk"><div><b>118</b> – Kiégett lámpa<br><span class="pr">● Normál · Szabó J.</span></div><span class="tag done">Kész</span></div>
+<button class="btn" data-t="report_btn">+ Hiba bejelentése</button></div>
+<div class="sec"><h2 data-t="mine">Feladataim</h2><div class="card tk"><div><b>201</b> – Távozó vendég</div><button class="btn">Kész ✓</button></div><div class="card tk"><div><b>203</b> – Maradó vendég</div><button class="btn">Kezdés</button></div></div>
+<div class="sec"><h2 data-t="report">Riport</h2><div class="stats"><div class="card">Elkészült szobák<div class="num">23</div></div><div class="card">Átlagos takarítási idő<div class="num">27 p</div></div><div class="card">Lezárt hibajegyek<div class="num">5</div></div></div></div>
+</main>
+<script>
+var st=[['dirty','Piszkos'],['prog','Takarítás alatt'],['done','Kész'],['ok','Ellenőrzött'],['ooo','Nem kiadható']],h='';
+for(var i=0;i<20;i++){var s=st[(i*7)%5];h+='<div class="card room"><div class="n">'+(101+i+(i>9?90:0))+'</div><span class="tag '+s[0]+'" data-t="'+s[0]+'">'+s[1]+'</span></div>'}document.getElementById('rooms').innerHTML=h;
+function S(n,b){document.querySelectorAll('.sec').forEach((e,i)=>e.classList.toggle('on',i==n));document.querySelectorAll('nav button').forEach(e=>e.classList.remove('on'));b.classList.add('on')}
+var T={en:{board:'Room board',tickets:'Tickets',mine:'My tasks',report:'Report',dirty:'Dirty',prog:'Cleaning',done:'Clean',ok:'Inspected',ooo:'Out of order',open:'Open issues',report_btn:'+ Report issue'},
+uk:{board:'Дошка кімнат',tickets:'Заявки',mine:'Мої завдання',report:'Звіт',dirty:'Брудна',prog:'Прибирання',done:'Готово',ok:'Перевірено',ooo:'Не здається',open:'Відкриті проблеми',report_btn:'+ Повідомити'},
+es:{board:'Habitaciones',tickets:'Incidencias',mine:'Mis tareas',report:'Informe',dirty:'Sucia',prog:'Limpiando',done:'Limpia',ok:'Revisada',ooo:'Fuera de servicio',open:'Incidencias abiertas',report_btn:'+ Reportar'}};
+var HU={};document.querySelectorAll('[data-t]').forEach(e=>HU[e.dataset.t]=HU[e.dataset.t]||e.textContent);
+function L(l){document.querySelectorAll('[data-t]').forEach(e=>{var k=e.dataset.t;e.textContent=l=='hu'?HU[k]:(T[l][k]||HU[k])})}
+</script></body></html>
