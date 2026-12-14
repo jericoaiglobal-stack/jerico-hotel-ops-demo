@@ -158,4 +158,6 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)pause
 .hero .chk{margin-top:14px;color:#f3e6c8;font-size:14px}
 @media(max-width:860px){.hero .vgrid{grid-template-columns:repeat(3,1fr)!important}.hero .vt.card:nth-child(n+7){display:none}}
 </style>
+<style id="rot">.hero .vgrid{grid-template-columns:repeat(3,1fr)!important}.hero .vt.card:nth-child(n+7){display:none!important}.hero .vt video{transition:opacity .6s}.hero .vt video.fade{opacity:0}</style>
+<script id="rotjs">(function(){var all=[1,2,3,4,5,6,7,8].map(function(i){return'media/t'+i+'.mp4'});var v=[].slice.call(document.querySelectorAll('.hero .vt video')).slice(0,6);var k=0;setInterval(function(){var cur=v.map(function(x){return x.getAttribute('src')});var free=all.filter(function(s){return cur.indexOf(s)<0});if(!free.length)return;var t=v[k%6];k+=4;var n=free[Math.floor(Math.random()*free.length)];t.classList.add('fade');setTimeout(function(){t.src=n;t.play&&t.play().catch(function(){});t.classList.remove('fade')},600)},2500)})();</script>
 </body></html>
