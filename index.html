@@ -14,7 +14,35 @@ main{padding:12px 24px 40px}h2{color:#f5d77a;border-left:4px solid #d4af37;paddi
 .tk{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.pr{color:#ff8a80;font-family:Arial;font-size:12px}
 .btn{background:linear-gradient(#e9c95a,#b8902a);color:#2a0c10;border:0;border-radius:10px;padding:10px 18px;font-weight:bold;cursor:pointer}
 .sec{display:none}.sec.on{display:block}
-</style></head><body>
+</style><style id="fx3d">
+body{background:#12040a;overflow-x:hidden;perspective:1400px}
+body:before,body:after{content:"";position:fixed;z-index:-2;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.55;animation:orb 18s ease-in-out infinite alternate}
+body:before{background:radial-gradient(#b0203a,transparent 65%);top:-20vmax;left:-15vmax}
+body:after{background:radial-gradient(#d4af37,transparent 65%);bottom:-25vmax;right:-15vmax;animation-delay:-9s;opacity:.35}
+@keyframes orb{to{transform:translate(12vmax,8vmax) scale(1.2)}}
+#orb3{position:fixed;z-index:-2;width:45vmax;height:45vmax;border-radius:50%;background:radial-gradient(#6a2bb8,transparent 65%);filter:blur(100px);opacity:.35;top:30%;left:40%;animation:orb 22s ease-in-out infinite alternate-reverse}
+header{background:rgba(90,15,30,.35)!important;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);position:sticky;top:0;z-index:10;box-shadow:0 8px 40px rgba(0,0,0,.5),0 0 25px rgba(212,175,55,.35);border-bottom:1px solid rgba(245,215,122,.6)!important}
+.logo{text-shadow:0 0 12px #f5d77a,0 0 30px #d4af37;animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{to{text-shadow:0 0 20px #fff2b0,0 0 50px #d4af37,0 0 80px #b0203a}}
+h2{text-shadow:0 0 14px rgba(245,215,122,.8)}
+.num,.room .n{text-shadow:0 0 16px rgba(255,230,160,.9)}
+.card{position:relative;overflow:hidden;transform-style:preserve-3d;
+background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03))!important;
+backdrop-filter:blur(18px) saturate(180%)!important;-webkit-backdrop-filter:blur(18px) saturate(180%);
+border:1px solid rgba(245,215,122,.55)!important;border-radius:20px!important;
+box-shadow:0 20px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -10px 30px rgba(176,32,58,.25),0 0 30px rgba(212,175,55,.3)!important;
+transition:transform .25s ease,box-shadow .25s ease;animation:flyin .9s cubic-bezier(.2,.8,.2,1) both}
+.card:before{content:"";position:absolute;top:0;left:-150%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,60%{left:-150%}100%{left:180%}}
+@keyframes flyin{from{opacity:0;transform:translateZ(-300px) rotateX(35deg) rotateY(-20deg)}to{opacity:1;transform:none}}
+.card:hover{box-shadow:0 35px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.6),0 0 55px rgba(245,215,122,.7)!important}
+button{transition:all .2s;box-shadow:0 0 14px rgba(212,175,55,.35)}
+button:hover{box-shadow:0 0 28px rgba(245,215,122,.9);transform:translateY(-2px)}
+.tag{box-shadow:0 0 12px currentColor}
+.spark{position:fixed;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#ffe9a0;box-shadow:0 0 8px #f5d77a,0 0 16px #d4af37;z-index:-1;animation:rise linear forwards;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh) translateX(var(--dx));opacity:0}}
+</style>
+</head><body>
 <header><div class="logo"><b>JERICO</b> HOTEL OPS</div><select id="lang" onchange="L(this.value)"><option value="hu">Magyar</option><option value="en">English</option><option value="uk">Українська</option><option value="es">Español</option></select></header>
 <div class="teams"><button id="tHK" class="team on" onclick="TM('hk')">🧹 HOUSEKEEPING</button><button id="tSV" class="team" onclick="TM('sv')">🔧 SERVICES</button></div>
 <nav><button class="on hk" onclick="S(0,this)">Szobatábla</button><button class="hk" onclick="S(2,this)">Feladataim</button><button class="sv" onclick="S(1,this)">Hibajegyek</button><button class="sv" onclick="S(4,this)">Munkáim</button><button class="hk" onclick="S(3,this)">Riport</button><button class="sv" onclick="S(3,this)">Riport</button></nav>
@@ -70,4 +98,13 @@ document.addEventListener('mouseout',function(e){var el=e.target.closest&&e.targ
 </script>
 <style>.teams{display:flex;gap:14px;padding:16px 24px 0}.team{flex:1;padding:16px;border-radius:18px;border:1px solid rgba(212,175,55,.6);background:rgba(255,255,255,.06);backdrop-filter:blur(14px);color:#f5d77a;font:bold 17px inherit;letter-spacing:2px;cursor:pointer;transition:.35s}.team.on{background:linear-gradient(135deg,rgba(212,175,55,.85),rgba(120,20,40,.85));color:#fff;box-shadow:0 0 30px #d4af37,inset 0 0 18px rgba(255,255,255,.35);transform:translateY(-3px)}.hidden{display:none!important}.hkt{background:#7a1a2e;color:#fff}.svt{background:#d4af37;color:#2a0c10}</style>
 <script>function TM(t){document.getElementById('tHK').classList.toggle('on',t=='hk');document.getElementById('tSV').classList.toggle('on',t=='sv');document.querySelectorAll('nav .hk').forEach(e=>e.classList.toggle('hidden',t!='hk'));document.querySelectorAll('nav .sv').forEach(e=>e.classList.toggle('hidden',t!='sv'));var b=document.querySelector('nav .'+t);b.click()}TM('hk')</script>
+<div id="orb3"></div><script>
+(function(){
+function tilt(e){var c=e.target.closest('.card');if(!c)return;var r=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;
+var x=(p.clientX-r.left)/r.width-.5,y=(p.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+(x*18)+'deg) rotateX('+(-y*18)+'deg) translateZ(30px) scale(1.04)';}
+function reset(e){var c=e.target.closest&&e.target.closest('.card');if(c)c.style.transform='';}
+document.addEventListener('mousemove',tilt);document.addEventListener('touchmove',tilt,{passive:true});
+document.addEventListener('mouseout',reset);document.addEventListener('touchend',reset);
+setInterval(function(){var s=document.createElement('div');s.className='spark';s.style.left=Math.random()*100+'vw';s.style.setProperty('--dx',(Math.random()*120-60)+'px');s.style.animationDuration=(6+Math.random()*6)+'s';document.body.appendChild(s);setTimeout(function(){s.remove()},12000)},250);
+})();</script>
 </body></html>
