@@ -37,4 +37,33 @@ uk:{board:'Дошка кімнат',tickets:'Заявки',mine:'Мої завд
 es:{board:'Habitaciones',tickets:'Incidencias',mine:'Mis tareas',report:'Informe',dirty:'Sucia',prog:'Limpiando',done:'Limpia',ok:'Revisada',ooo:'Fuera de servicio',open:'Incidencias abiertas',report_btn:'+ Reportar'}};
 var HU={};document.querySelectorAll('[data-t]').forEach(e=>HU[e.dataset.t]=HU[e.dataset.t]||e.textContent);
 function L(l){document.querySelectorAll('[data-t]').forEach(e=>{var k=e.dataset.t;e.textContent=l=='hu'?HU[k]:(T[l][k]||HU[k])})}
-</script></body></html>
+</script><style id="fx">
+body{background:#12040a;overflow-x:hidden;font-family:'Segoe UI',system-ui,sans-serif}
+#bg{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);z-index:-3;opacity:.55;animation:fl 14s ease-in-out infinite alternate}
+.o1{width:420px;height:420px;background:#b0172e;top:-120px;left:-100px}.o2{width:360px;height:360px;background:#d4af37;bottom:-120px;right:-80px;animation-delay:-5s;opacity:.35}.o3{width:300px;height:300px;background:#7a1fa0;top:40%;left:50%;animation-delay:-9s;opacity:.3}
+@keyframes fl{to{transform:translate(80px,60px) scale(1.2)}}
+header{background:rgba(90,10,25,.35)!important;backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(245,215,122,.5)!important;box-shadow:0 8px 40px rgba(212,175,55,.25);position:sticky;top:0;z-index:5}
+.logo{font-weight:800;background:linear-gradient(90deg,#fff,#f5d77a,#fff3c4,#d4af37,#fff);background-size:300%;-webkit-background-clip:text;color:transparent!important;animation:sh 4s linear infinite;text-shadow:0 0 25px rgba(245,215,122,.4)}.logo b{color:transparent!important}
+@keyframes sh{to{background-position:300%}}
+nav button{backdrop-filter:blur(10px);transition:.3s;box-shadow:0 0 0 rgba(0,0,0,0)}nav button:hover,nav button.on{box-shadow:0 0 20px #f5d77a,inset 0 0 12px rgba(255,255,255,.4);transform:translateY(-2px)}
+.card{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03))!important;backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(245,215,122,.55)!important;border-radius:20px!important;box-shadow:0 10px 35px rgba(0,0,0,.5),0 0 25px rgba(212,175,55,.3),inset 0 1px 0 rgba(255,255,255,.35)!important;transform-style:preserve-3d;transition:transform .25s,box-shadow .3s;animation:in .7s both}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:gl 5s ease-in-out infinite}
+.card:hover{box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 45px rgba(245,215,122,.7)!important}
+@keyframes gl{60%,100%{transform:translateX(120%)}}@keyframes in{from{opacity:0;transform:translateY(30px) rotateX(25deg)}}
+.num,.room .n{font-weight:800;text-shadow:0 0 18px rgba(245,215,122,.9)}
+h2{text-shadow:0 0 18px rgba(245,215,122,.6)}
+.tag{box-shadow:0 0 14px currentColor}.dirty{box-shadow:0 0 16px #ff3b30}.done{box-shadow:0 0 16px #34c759}.ok,.prog{box-shadow:0 0 16px #f5d77a}
+.btn{box-shadow:0 0 25px rgba(245,215,122,.7);animation:pu 2s infinite}@keyframes pu{50%{box-shadow:0 0 45px rgba(245,215,122,1)}}
+</style>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><canvas id="bg"></canvas>
+<script>
+(function(){var c=document.getElementById('bg'),x=c.getContext('2d'),p=[];function R(){c.width=innerWidth;c.height=innerHeight}R();onresize=R;
+for(var i=0;i<70;i++)p.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.5,v:Math.random()*.6+.2,a:Math.random()*6});
+(function f(){x.clearRect(0,0,c.width,c.height);p.forEach(function(q){q.y-=q.v;q.a+=.03;if(q.y<0)q.y=c.height;var o=.5+.5*Math.sin(q.a);x.beginPath();x.arc(q.x+Math.sin(q.a)*8,q.y,q.r,0,7);x.fillStyle='rgba(245,215,122,'+o+')';x.shadowBlur=12;x.shadowColor='#f5d77a';x.fill()});requestAnimationFrame(f)})();
+function tilt(e){var el=e.target.closest('.card');if(!el)return;var b=el.getBoundingClientRect(),t=e.touches?e.touches[0]:e,dx=(t.clientX-b.left)/b.width-.5,dy=(t.clientY-b.top)/b.height-.5;el.style.transform='perspective(700px) rotateY('+dx*18+'deg) rotateX('+(-dy*18)+'deg) scale(1.04)'}
+document.addEventListener('mousemove',tilt);document.addEventListener('touchmove',tilt,{passive:true});
+document.addEventListener('mouseout',function(e){var el=e.target.closest&&e.target.closest('.card');if(el)el.style.transform=''});document.addEventListener('touchend',function(){document.querySelectorAll('.card').forEach(function(k){k.style.transform=''})});
+})();
+</script>
+</body></html>
