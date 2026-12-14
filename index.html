@@ -123,6 +123,13 @@ setInterval(function(){var s=document.createElement('div');s.className='spark';s
 .hero-line{height:1px;margin:22px 24px 0;background:linear-gradient(90deg,transparent,#d4af37,transparent);box-shadow:0 0 14px #d4af37}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:16px;padding:18px 14px 4px}.vgrid{gap:8px}.vt.card{padding:3px}.vt video{border-radius:12px}}
 @media(max-width:600px){.vt figcaption{left:auto;right:5px;bottom:5px;padding:3px 5px;font-size:11px}.vt figcaption b{display:none}}
+
+/*big*/.hero{grid-template-columns:1fr!important;max-width:1600px;text-align:center;gap:22px}
+.hero-txt{max-width:900px;margin:0 auto}
+.vgrid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:16px!important;width:100%}
+.vt.card{aspect-ratio:auto!important}.vt video{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.vt:first-child{grid-column:span 2;grid-row:span 2}.vt:first-child video{aspect-ratio:auto;height:100%}
+@media(max-width:860px){.vgrid{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}}
 </style>
 <script>
 (function(){
