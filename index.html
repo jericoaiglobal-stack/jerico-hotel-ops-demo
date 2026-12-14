@@ -16,7 +16,8 @@ main{padding:12px 24px 40px}h2{color:#f5d77a;border-left:4px solid #d4af37;paddi
 .sec{display:none}.sec.on{display:block}
 </style></head><body>
 <header><div class="logo"><b>JERICO</b> HOTEL OPS</div><select id="lang" onchange="L(this.value)"><option value="hu">Magyar</option><option value="en">English</option><option value="uk">Українська</option><option value="es">Español</option></select></header>
-<nav><button class="on" onclick="S(0,this)" data-t="board">Szobatábla</button><button onclick="S(1,this)" data-t="tickets">Hibajegyek</button><button onclick="S(2,this)" data-t="mine">Feladataim</button><button onclick="S(3,this)" data-t="report">Riport</button></nav>
+<div class="teams"><button id="tHK" class="team on" onclick="TM('hk')">🧹 HOUSEKEEPING</button><button id="tSV" class="team" onclick="TM('sv')">🔧 SERVICES</button></div>
+<nav><button class="on hk" onclick="S(0,this)">Szobatábla</button><button class="hk" onclick="S(2,this)">Feladataim</button><button class="sv" onclick="S(1,this)">Hibajegyek</button><button class="sv" onclick="S(4,this)">Munkáim</button><button onclick="S(5,this)">👁 Közös napló</button><button onclick="S(3,this)">Riport</button></nav>
 <main>
 <div class="sec on"><div class="stats"><div class="card"><div data-t="dirty">Piszkos</div><div class="num">7</div></div><div class="card"><div data-t="prog">Takarítás alatt</div><div class="num">4</div></div><div class="card"><div data-t="done">Kész</div><div class="num">9</div></div><div class="card"><div data-t="open">Nyitott hiba</div><div class="num">3</div></div></div>
 <h2 data-t="board">Szobatábla</h2><div class="grid" id="rooms"></div></div>
@@ -27,6 +28,14 @@ main{padding:12px 24px 40px}h2{color:#f5d77a;border-left:4px solid #d4af37;paddi
 <button class="btn" data-t="report_btn">+ Hiba bejelentése</button></div>
 <div class="sec"><h2 data-t="mine">Feladataim</h2><div class="card tk"><div><b>201</b> – Távozó vendég</div><button class="btn">Kész ✓</button></div><div class="card tk"><div><b>203</b> – Maradó vendég</div><button class="btn">Kezdés</button></div></div>
 <div class="sec"><h2 data-t="report">Riport</h2><div class="stats"><div class="card">Elkészült szobák<div class="num">23</div></div><div class="card">Átlagos takarítási idő<div class="num">27 p</div></div><div class="card">Lezárt hibajegyek<div class="num">5</div></div></div></div>
+<div class="sec"><h2>Munkáim – Karbantartó</h2><div class="card tk"><div><b>214</b> – Csöpög a csap<br><span class="pr">● Sürgős · bejelentette: Olena (Housekeeping)</span></div><button class="btn">Lezárás ✓</button></div><div class="card tk"><div><b>305</b> – Nem hűt a klíma<br><span class="pr">● Magas</span></div><button class="btn">Kezdés</button></div></div>
+<div class="sec"><h2>👁 Közös napló – mindkét csapat látja</h2><div class="feed">
+<div class="card tk"><div><span class="tag hkt">Housekeeping</span> <b>201</b> – Olena kész, ellenőrzésre vár</div><span class="pr">16:12</span></div>
+<div class="card tk"><div><span class="tag svt">Services</span> <b>118</b> – Szabó J. kicserélte a lámpát, szoba újra kiadható</div><span class="pr">16:05</span></div>
+<div class="card tk"><div><span class="tag hkt">Housekeeping</span> <b>214</b> – María hibát jelentett: csöpög a csap 📷</div><span class="pr">15:58</span></div>
+<div class="card tk"><div><span class="tag svt">Services</span> <b>214</b> – Kovács P. átvette, folyamatban</div><span class="pr">16:01</span></div>
+<div class="card tk"><div><span class="tag hkt">Housekeeping</span> <b>203</b> – takarítás elkezdve</div><span class="pr">15:50</span></div>
+</div></div>
 </main>
 <script>
 var st=[['dirty','Piszkos'],['prog','Takarítás alatt'],['done','Kész'],['ok','Ellenőrzött'],['ooo','Nem kiadható']],h='';
@@ -66,4 +75,6 @@ document.addEventListener('mousemove',tilt);document.addEventListener('touchmove
 document.addEventListener('mouseout',function(e){var el=e.target.closest&&e.target.closest('.card');if(el)el.style.transform=''});document.addEventListener('touchend',function(){document.querySelectorAll('.card').forEach(function(k){k.style.transform=''})});
 })();
 </script>
+<style>.teams{display:flex;gap:14px;padding:16px 24px 0}.team{flex:1;padding:16px;border-radius:18px;border:1px solid rgba(212,175,55,.6);background:rgba(255,255,255,.06);backdrop-filter:blur(14px);color:#f5d77a;font:bold 17px inherit;letter-spacing:2px;cursor:pointer;transition:.35s}.team.on{background:linear-gradient(135deg,rgba(212,175,55,.85),rgba(120,20,40,.85));color:#fff;box-shadow:0 0 30px #d4af37,inset 0 0 18px rgba(255,255,255,.35);transform:translateY(-3px)}.hidden{display:none!important}.hkt{background:#7a1a2e;color:#fff}.svt{background:#d4af37;color:#2a0c10}</style>
+<script>function TM(t){document.getElementById('tHK').classList.toggle('on',t=='hk');document.getElementById('tSV').classList.toggle('on',t=='sv');document.querySelectorAll('nav .hk').forEach(e=>e.classList.toggle('hidden',t!='hk'));document.querySelectorAll('nav .sv').forEach(e=>e.classList.toggle('hidden',t!='sv'));var b=document.querySelector('nav .'+t);b.click()}TM('hk')</script>
 </body></html>
