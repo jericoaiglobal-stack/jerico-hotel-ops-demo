@@ -231,4 +231,4 @@ window.jsO=function(){var K=JSON.parse(localStorage.getItem('jho_kb')||'null')||
 window.jsC=function(){document.getElementById('jsM').style.display='none'};
 window.jsS=function(){var K={};L.forEach(function(x){K[x[0]]=document.getElementById('js_'+x[0]).value.trim()});localStorage.setItem('jho_kb',JSON.stringify(K));var t=document.getElementById('jsMenu').value;localStorage.setItem('jho_menu_txt',t);localStorage.setItem('jho_menu',JSON.stringify(t.split('\n').map(function(l){var p=l.split(';');return p[0].trim()?{n:p[0].trim(),p:parseInt((p[1]||'0').replace(/\D/g,''))||0}:null}).filter(Boolean)));document.getElementById('jsOk').style.display='block'};
 document.getElementById('jsBtn').onclick=jsO;})();</script>
-</body></html>
+<script src="staff-i18n.js"></script></body></html>
