@@ -44,7 +44,7 @@ button:hover{box-shadow:0 0 28px rgba(245,215,122,.9);transform:translateY(-2px)
 </style>
 </head><body>
 <header><div class="logo"><b>JERICO</b> HOTEL OPS</div><select id="lang" onchange="L(this.value)"><option value="hu">Magyar</option><option value="en">English</option><option value="uk">Українська</option><option value="es">Español</option></select></header>
-<section class="hero"><div class="hero-txt"><div class="kick">HOUSEKEEPING · SERVICES</div><h1 data-t="hero_t">Takarítás és karbantartás egy helyen</h1><p data-t="hero_s">Szobaállapot, takarítási feladatok és hibajegyek egy felületen – négy nyelven.</p><div class="ctas"><a class="p" href="#">Ingyenes próba – 1 hónap</a><a class="s" href="#">Árak</a></div><div class="chk"><span>✓ 4 nyelv</span> &nbsp; <span>✓ Housekeeping + Services külön</span> &nbsp; <span>✓ EU-s szerver, GDPR</span></div></div><div class="vgrid"><figure class="vt card" style="--i:0"><video src="media/t1.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><figcaption><span class="ic">🛏️</span><b data-t="v1">Ágyazás</b></figcaption></figure><figure class="vt card" style="--i:1"><video src="media/t2.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><figcaption><span class="ic">🛁</span><b data-t="v2">Fürdőszoba</b></figcaption></figure><figure class="vt card" style="--i:2"><video src="media/t3.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><figcaption><span class="ic">🧺</span><b data-t="v3">Takarítókocsi</b></figcaption></figure><figure class="vt card" style="--i:3"><video src="media/t4.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><figcaption><span class="ic">🔧</span><b data-t="v4">Csapjavítás</b></figcaption></figure><figure class="vt card" style="--i:4"><video src="media/t5.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><figcaption><span class="ic">💡</span><b data-t="v5">Világítás</b></figcaption></figure><figure class="vt card" style="--i:5"><video src="media/t6.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><figcaption><span class="ic">❄️</span><b data-t="v6">Klíma</b></figcaption></figure><figure class="vt card" style="--i:6"><video src="media/t7.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><figcaption><span class="ic">📋</span><b data-t="v7">Feladatkiosztás</b></figcaption></figure><figure class="vt card" style="--i:7"><video src="media/t8.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video><figcaption><span class="ic">✨</span><b data-t="v8">Ellenőrzött szoba</b></figcaption></figure></div></section><div class="hero-line"></div>
+<section class="hero hvh" id="hero"><div class="hv" id="hv" aria-hidden="true"><video class="hvv" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback></video><video class="hvv" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback></video><div class="hv-scrim"></div></div><div class="hero-txt"><div class="kick">HOUSEKEEPING · SERVICES · ROOM SERVICE</div><h1 data-t="hero_t">Takarítás, karbantartás és szobaszerviz egy helyen</h1><p data-t="hero_s">Szobaállapot, takarítás, hibajegyek és vendégkérések egyetlen prémium szállodai platformon.</p><div class="ctas"><a class="p" href="#">Ingyenes próba – 1 hónap</a><a class="s" href="#">Árak</a></div><div class="chk"><span>✓ 4 nyelv</span> &nbsp; <span>✓ Housekeeping + Services külön</span> &nbsp; <span>✓ EU-s szerver, GDPR</span></div></div><div class="hv-cap" id="hvCap"><span class="ic"></span><b></b></div><div class="hv-bar"><i id="hvBar"></i></div><div class="hv-lbl" hidden><span data-t="v1">Ágyazás</span><span data-t="v2">Fürdőszoba</span><span data-t="v3">Takarítókocsi</span><span data-t="v4">Csapjavítás</span><span data-t="v5">Világítás</span><span data-t="v6">Klíma</span><span data-t="v7">Feladatkiosztás</span><span data-t="v8">Ellenőrzött szoba</span><span data-t="v9">Szobaszerviz</span></div></section><div class="hero-line"></div>
 <div class="teams"><button id="tHK" class="team on" onclick="TM('hk')">🧹 HOUSEKEEPING</button><button id="tSV" class="team" onclick="TM('sv')">🔧 SERVICES</button></div>
 <nav><button class="on hk" onclick="S(0,this)" data-t="board">Szobatábla</button><button class="hk" onclick="S(2,this)" data-t="mine">Feladataim</button><button class="sv" onclick="S(1,this)" data-t="tickets">Hibajegyek</button><button class="sv" onclick="S(4,this)" data-t="jobs">Munkáim</button><button class="hk" onclick="S(3,this)" data-t="report">Riport</button><button class="sv" onclick="S(3,this)" data-t="report">Riport</button></nav>
 <main>
@@ -109,57 +109,69 @@ document.addEventListener('mouseout',reset);document.addEventListener('touchend'
 setInterval(function(){var s=document.createElement('div');s.className='spark';s.style.left=Math.random()*100+'vw';s.style.setProperty('--dx',(Math.random()*120-60)+'px');s.style.animationDuration=(6+Math.random()*6)+'s';document.body.appendChild(s);setTimeout(function(){s.remove()},12000)},250);
 })();</script>
 <style id="hero">
-.hero{display:grid;grid-template-columns:minmax(260px,1fr) 1.7fr;gap:30px;align-items:center;max-width:1400px;margin:0 auto;padding:28px 24px 6px}
-.kick{display:inline-block;margin-bottom:14px;padding:6px 14px;border-radius:999px;border:1px solid rgba(245,215,122,.6);background:rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f5d77a;font-size:12px;letter-spacing:3px;box-shadow:0 0 18px rgba(212,175,55,.35)}
-.hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(28px,4.2vw,56px);line-height:1.08;margin:0 0 14px;background:linear-gradient(90deg,#fff3c4,#f5d77a,#ffffff,#d4af37,#fff3c4);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite;filter:drop-shadow(0 0 18px rgba(245,215,122,.45))}
-.hero p{margin:0;color:#f3e6c8;opacity:.92;font-size:clamp(14px,1.5vw,18px);line-height:1.55}
-.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.vt.card{margin:0;padding:5px;animation-delay:calc(var(--i)*90ms)}
-.vt video{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:15px;background:#1a0710 url(media/posters.jpg) no-repeat;background-size:800% 100%;background-position:calc(var(--i)*100%/7) 0}
-.vt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;box-shadow:inset 0 0 0 1px rgba(255,240,190,.35),inset 0 0 24px rgba(212,175,55,.25);animation:vglow 4s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.5s)}
-@keyframes vglow{to{box-shadow:inset 0 0 0 1px rgba(255,240,190,.75),inset 0 0 42px rgba(245,215,122,.5)}}
-.vt figcaption{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(30,6,14,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(245,215,122,.45);color:#fff3c4;font:600 12px/1.2 'Segoe UI',system-ui,sans-serif;text-shadow:0 0 8px rgba(245,215,122,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vt figcaption b{overflow:hidden;text-overflow:ellipsis}
-.hero-line{height:1px;margin:22px 24px 0;background:linear-gradient(90deg,transparent,#d4af37,transparent);box-shadow:0 0 14px #d4af37}
-@media(max-width:860px){.hero{grid-template-columns:1fr;gap:16px;padding:18px 14px 4px}.vgrid{gap:8px}.vt.card{padding:3px}.vt video{border-radius:12px}}
-@media(max-width:600px){.vt figcaption{left:auto;right:5px;bottom:5px;padding:3px 5px;font-size:11px}.vt figcaption b{display:none}}
-
-/*big*/.hero{grid-template-columns:1fr!important;max-width:1600px;text-align:center;gap:22px}
-.hero-txt{max-width:900px;margin:0 auto}
-.vgrid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:16px!important;width:100%}
-.vt.card{aspect-ratio:auto!important}.vt video{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
-.vt:first-child{grid-column:span 2;grid-row:span 2}.vt:first-child video{aspect-ratio:auto;height:100%}
-@media(max-width:860px){.vgrid{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}}
+.kick{display:inline-block;margin-bottom:16px;padding:6px 14px;border-radius:999px;border:1px solid rgba(245,215,122,.6);background:rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f5d77a;font-size:12px;letter-spacing:3px;box-shadow:0 0 18px rgba(212,175,55,.35)}
+.hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,4.6vw,62px);line-height:1.08;margin:0 0 16px;background:linear-gradient(90deg,#fff3c4,#f5d77a,#ffffff,#d4af37,#fff3c4);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hsh 6s linear infinite;filter:drop-shadow(0 0 18px rgba(245,215,122,.45)) drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+@keyframes hsh{to{background-position:300% 0}}
+.hero p{margin:0 auto;max-width:720px;color:#f8eed6;font-size:clamp(15px,1.6vw,19px);line-height:1.55;text-shadow:0 1px 10px rgba(0,0,0,.75)}
+.hero-line{height:1px;margin:0 24px;background:linear-gradient(90deg,transparent,#d4af37,transparent);box-shadow:0 0 14px #d4af37}
+.hvh{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(560px,86vh,920px);margin:0;padding:0;overflow:hidden;text-align:center;isolation:isolate;background:#12040a}
+.hv{position:absolute;inset:0;z-index:0;background:#12040a url(media/hero-poster.jpg) center/cover no-repeat}
+.hvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:0;will-change:opacity,transform;backface-visibility:hidden;transform:translateZ(0)}
+.hvv.out{opacity:1;z-index:1}
+.hvv.on{opacity:1;z-index:2;transition:opacity 1.2s ease-in-out;animation:hvkb 9s linear both}
+@keyframes hvkb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hv-scrim{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse 72% 58% at 50% 50%,rgba(18,4,10,.66) 0%,rgba(18,4,10,.42) 55%,rgba(18,4,10,.18) 80%),linear-gradient(180deg,rgba(18,4,10,.7) 0%,rgba(18,4,10,.08) 20%,rgba(18,4,10,.08) 62%,rgba(18,4,10,.82) 90%,#12040a 100%)}
+.hvh .hero-txt{position:relative;z-index:4;max-width:960px;margin:0 auto;padding:76px 22px 96px}
+.hvh .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:26px auto 0;max-width:640px}
+.hvh .ctas a{flex:1 1 250px;display:block;padding:15px 22px;border-radius:14px;font:700 16px/1.2 'Segoe UI',system-ui,sans-serif;text-decoration:none;letter-spacing:.3px;transition:transform .2s,box-shadow .2s}
+.hvh .ctas .p{background:linear-gradient(135deg,#fff3c4,#f5d77a 45%,#b8891f);color:#2a0710;box-shadow:0 8px 28px rgba(212,175,55,.45),inset 0 0 0 1px rgba(255,240,190,.6)}
+.hvh .ctas .s{color:#fff3c4;background:rgba(255,255,255,.08);border:1px solid rgba(245,215,122,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 22px rgba(212,175,55,.25)}
+.hvh .ctas a:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(212,175,55,.6)}
+.hvh .chk{margin-top:16px;color:#f3e6c8;font-size:14px;opacity:.92;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.hv-cap{position:absolute;left:22px;bottom:24px;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(30,6,14,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(245,215,122,.5);color:#fff3c4;font:600 13px/1.2 'Segoe UI',system-ui,sans-serif;text-shadow:0 0 8px rgba(245,215,122,.6);box-shadow:0 0 18px rgba(212,175,55,.25);transition:opacity .35s}
+.hv-cap.chg{opacity:0}
+.hv-bar{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:5;background:rgba(245,215,122,.15)}
+.hv-bar i{display:block;height:100%;background:linear-gradient(90deg,#b8891f,#f5d77a,#fff3c4);box-shadow:0 0 12px #f5d77a;transform-origin:0 50%;transform:scaleX(0)}
+@media(max-width:700px){.hvh{min-height:600px}.hvh .hero-txt{padding:56px 16px 92px}.hvh .ctas a{flex-basis:100%}.hv-cap{left:12px;bottom:16px;font-size:12px;padding:6px 11px}}
+@media(prefers-reduced-motion:reduce){.hvv.on{animation:none;transition:none}}
 </style>
 <script>
 (function(){
-var X={"en": {"hero_t": "Housekeeping and maintenance in one place", "hero_s": "Room status, cleaning tasks and maintenance tickets on one platform – in four languages.", "v1": "Bed making", "v2": "Bathroom", "v3": "Housekeeping cart", "v4": "Tap repair", "v5": "Lighting", "v6": "Air conditioning", "v7": "Task assignment", "v8": "Inspected room", "jobs": "My jobs"}, "uk": {"hero_t": "Прибирання і технічне обслуговування в одному місці", "hero_s": "Стан номерів, завдання з прибирання та заявки на ремонт на одній платформі – чотирма мовами.", "v1": "Застеляння ліжка", "v2": "Ванна кімната", "v3": "Візок покоївки", "v4": "Ремонт крана", "v5": "Освітлення", "v6": "Кондиціонер", "v7": "Розподіл завдань", "v8": "Перевірений номер", "jobs": "Мої роботи"}, "es": {"hero_t": "Limpieza y mantenimiento en un solo lugar", "hero_s": "Estado de habitaciones, tareas de limpieza e incidencias en una sola plataforma, en cuatro idiomas.", "v1": "Hacer la cama", "v2": "Baño", "v3": "Carro de limpieza", "v4": "Reparación de grifo", "v5": "Iluminación", "v6": "Aire acondicionado", "v7": "Asignación de tareas", "v8": "Habitación revisada", "jobs": "Mis trabajos"}};for(var l in X){if(window.T&&T[l]){for(var k in X[l])T[l][k]=X[l][k]}}
-var vs=[].slice.call(document.querySelectorAll('.vt video'));
-vs.forEach(function(v,i){v.addEventListener('loadedmetadata',function(){try{v.currentTime=(i*0.41)%Math.max(v.duration-0.2,0.2)}catch(e){}},{once:true})});
-function play(){vs.forEach(function(v){var p=v.play();if(p&&p.catch)p.catch(function(){})})}
-function pause(){vs.forEach(function(v){v.pause()})}
+var X={"en": {"hero_t": "Housekeeping, maintenance and room service in one place", "hero_s": "Room status, cleaning, maintenance tickets and guest requests on one premium hotel platform.", "v1": "Bed making", "v2": "Bathroom", "v3": "Housekeeping cart", "v4": "Tap repair", "v5": "Lighting", "v6": "Air conditioning", "v7": "Task assignment", "v8": "Inspected room", "jobs": "My jobs", "v9": "Room service"}, "uk": {"hero_t": "Прибирання, технічне обслуговування та рум-сервіс в одному місці", "hero_s": "Стан номерів, прибирання, заявки на ремонт і запити гостей на одній преміальній готельній платформі.", "v1": "Застеляння ліжка", "v2": "Ванна кімната", "v3": "Візок покоївки", "v4": "Ремонт крана", "v5": "Освітлення", "v6": "Кондиціонер", "v7": "Розподіл завдань", "v8": "Перевірений номер", "jobs": "Мої роботи", "v9": "Рум-сервіс"}, "es": {"hero_t": "Limpieza, mantenimiento y servicio de habitaciones en un solo lugar", "hero_s": "Estado de las habitaciones, limpieza, incidencias y solicitudes de huéspedes en una plataforma hotelera premium.", "v1": "Hacer la cama", "v2": "Baño", "v3": "Carro de limpieza", "v4": "Reparación de grifo", "v5": "Iluminación", "v6": "Aire acondicionado", "v7": "Asignación de tareas", "v8": "Habitación revisada", "jobs": "Mis trabajos", "v9": "Servicio de habitaciones"}};for(var l in X){if(window.T&&T[l]){for(var k in X[l])T[l][k]=X[l][k]}}
+})();
+(function(){
+var hv=document.getElementById('hv');if(!hv)return;
+var C=[['h1','🛏️','v1','35% 45%'],['h2','🛁','v2','50% 50%'],['h3','🧺','v3','45% 50%'],['h4','🔧','v4','45% 42%'],['h5','💡','v5','35% 45%'],['h6','❄️','v6','60% 40%'],['h7','📋','v7','55% 45%'],['h8','✨','v8','55% 50%'],['h9','☕','v9','55% 62%']];
+var V=[].slice.call(hv.querySelectorAll('video')),cap=document.getElementById('hvCap'),bar=document.getElementById('hvBar');
+var FADE=1200,LEAD=1.3,url={},pend={},Q=[],qi=-1,cur=0,curC=-1,nxtC=-1,nxtOK=false,busy=false,vis=true,run=false;
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(rm){vs.forEach(function(v){v.removeAttribute('autoplay')});pause()}
-else if('IntersectionObserver' in window){new IntersectionObserver(function(e){e[0].isIntersecting?play():pause()},{threshold:0.05}).observe(document.querySelector('.vgrid'))}
-document.addEventListener('visibilitychange',function(){if(document.hidden)pause();else if(!rm)play()});
+V.forEach(function(v){v.muted=true;v.defaultMuted=true;v.playsInline=true;v.loop=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','')});
+function get(i){if(url[i])return Promise.resolve(url[i]);if(pend[i])return pend[i];var s='media/'+C[i][0]+'.mp4';
+ pend[i]=(window.fetch?fetch(s).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return url[i]=URL.createObjectURL(b)}):Promise.reject()).catch(function(){return url[i]=s});return pend[i]}
+function shuf(last){var a=C.map(function(_,i){return i});for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}if(a[0]===last){var t2=a[0];a[0]=a[1];a[1]=t2}return a}
+function nextI(){qi++;if(qi>=Q.length){Q=shuf(Q.length?Q[Q.length-1]:-1);qi=0}return Q[qi]}
+function label(i){var s=document.querySelector('.hv-lbl [data-t="'+C[i][2]+'"]');cap.classList.add('chg');setTimeout(function(){cap.querySelector('.ic').textContent=C[i][1];cap.querySelector('b').textContent=s?s.textContent:'';cap.classList.remove('chg')},250)}
+function load(v,i){return get(i).then(function(u){return new Promise(function(res){var done=false;function ok(){if(!done){done=true;res()}}
+ v.style.objectPosition=C[i][3];v.addEventListener('canplaythrough',ok,{once:true});v.src=u;v.load();setTimeout(ok,6000)})})}
+function prep(){nxtOK=false;var c=nextI();nxtC=c;load(V[1-cur],c).then(function(){if(nxtC===c)nxtOK=true;if(qi+1<Q.length)get(Q[qi+1])})}
+function swap(){if(busy||!nxtOK)return;busy=true;var ov=V[cur],nv=V[1-cur];try{nv.currentTime=0}catch(e){}
+ Promise.resolve(nv.play()).then(function(){var go=function(){ov.style.transform=getComputedStyle(ov).transform;ov.classList.remove('on');ov.classList.add('out');void nv.offsetWidth;nv.classList.add('on');cur=1-cur;curC=nxtC;label(curC);
+  setTimeout(function(){ov.classList.remove('out');ov.style.transform='';ov.pause();busy=false;prep()},FADE+80)};
+  if(nv.requestVideoFrameCallback)nv.requestVideoFrameCallback(function(){go()});else setTimeout(go,80)}).catch(function(){busy=false})}
+function tick(){if(!run)return;var v=V[cur];if(v.duration&&!busy){var lim=Math.max(1.5,v.duration-LEAD),t=v.currentTime;bar.style.transform='scaleX('+Math.min(1,t/lim)+')';if(t>=lim)swap()}requestAnimationFrame(tick)}
+function start(){Q=shuf(-1);qi=-1;var c=nextI();curC=c;label(c);if(rm)return;
+ load(V[0],c).then(function(){Promise.resolve(V[0].play()).then(function(){V[0].classList.add('on');run=true;requestAnimationFrame(tick);prep()}).catch(function(){})})}
+function pause(){run=false;V.forEach(function(v){v.pause()})}
+function resume(){if(rm||run||!V[cur].getAttribute('src'))return;Promise.resolve(V[cur].play()).then(function(){run=true;requestAnimationFrame(tick)}).catch(function(){})}
+start();
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;vis?resume():pause()},{threshold:0.05}).observe(hv);
+document.addEventListener('visibilitychange',function(){document.hidden?pause():(vis&&resume())});
+var oL=window.L;if(oL)window.L=function(l){oL.apply(this,arguments);if(curC>=0)label(curC)};
 })();
 </script>
-<style id="booking-hero">
-.hero{display:flex!important;flex-direction:column;max-width:none!important;padding:0!important;gap:0!important;text-align:center}
-.hero .vgrid{order:0;grid-template-columns:repeat(4,1fr)!important;gap:2px!important;width:100%;background:#000}
-.hero .vt.card{padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;aspect-ratio:4/3;overflow:hidden;grid-column:auto!important;grid-row:auto!important}
-.hero .vt video{width:100%;height:100%;object-fit:cover;border-radius:0!important;display:block}
-.hero .vt figcaption{display:none!important}
-.hero .hero-txt{order:1;max-width:900px;margin:0 auto;padding:30px 20px 10px}
-.hero .ctas{display:flex;flex-direction:column;gap:12px;max-width:560px;margin:22px auto 0}
-.hero .ctas a{display:block;padding:15px;border-radius:14px;font-weight:700;text-decoration:none;font-size:18px}
-.hero .ctas .p{background:linear-gradient(180deg,#f7dc7c,#c9a23a);color:#1a1205;box-shadow:0 0 22px rgba(245,215,122,.45)}
-.hero .ctas .s{border:1px solid #d4af37;color:#f5d77a;background:rgba(255,255,255,.04)}
-.hero .chk{margin-top:14px;color:#f3e6c8;font-size:14px}
-@media(max-width:860px){.hero .vgrid{grid-template-columns:repeat(3,1fr)!important}.hero .vt.card:nth-child(n+7){display:none}}
-</style>
-<style id="rot">.hero .vgrid{grid-template-columns:repeat(3,1fr)!important}.hero .vt.card:nth-child(n+7){display:none!important}.hero .vt video{transition:opacity .6s}.hero .vt video.fade{opacity:0}</style>
-<script id="rotjs">(function(){var all=[1,2,3,4,5,6,7,8].map(function(i){return'media/t'+i+'.mp4'});var v=[].slice.call(document.querySelectorAll('.hero .vt video')).slice(0,6);var k=0;setInterval(function(){var cur=v.map(function(x){return x.getAttribute('src')});var free=all.filter(function(s){return cur.indexOf(s)<0});if(!free.length)return;var t=v[k%6];k+=4;var n=free[Math.floor(Math.random()*free.length)];t.classList.add('fade');setTimeout(function(){t.src=n;t.play&&t.play().catch(function(){});t.classList.remove('fade')},600)},2500)})();</script>
+
+
+
 <style>
 .ops input,.ops select,.ops textarea{background:rgba(255,255,255,.08);border:1px solid rgba(245,215,122,.5);color:#fff;border-radius:10px;padding:8px 10px;margin:4px 6px 4px 0;font:inherit}
 .ops select option{background:#3a0f14}.ops .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
@@ -173,14 +185,18 @@ var K='jho_v1',D=JSON.parse(localStorage.getItem(K)||'null')||{floors:[{f:1,n:50
 function sv(){localStorage.setItem(K,JSON.stringify(D))}
 var ST=[['dirty','Piszkos'],['prog','Takarítás alatt'],['done','Kész'],['ok','Ellenőrzött'],['ooo','Nem kiadható']];
 var TY={clean:'🧹 Takarítás',maint:'🔧 Karbantartás',other:'📌 Egyéb',room:'☕ Szobaszerviz'};
+Object.defineProperty(TY,'spa',{enumerable:true,get:function(){return {hu:'💆 Spa-foglalás',en:'💆 Spa booking',uk:'💆 Бронювання СПА',es:'💆 Reserva de spa'}[JLG()]||'💆 Spa-foglalás'}});
 function rooms(){var a=[];D.floors.forEach(function(x){for(var i=0;i<x.n;i++)a.push(String(x.s+i))});return a}
-function board(){var h='',c={dirty:0,prog:0,done:0,ok:0,ooo:0};D.floors.forEach(function(x){h+='<div class="flh">'+x.f+'. emelet · '+x.n+' szoba</div>';for(var i=0;i<x.n;i++){var r=String(x.s+i),k=D.st[r]||0;c[ST[k][0]]++;h+='<div class="card room" onclick="JHO.cyc(\''+r+'\')"><div class="n">'+r+'</div><span class="tag '+ST[k][0]+'">'+ST[k][1]+'</span></div>'}});document.getElementById('rooms').innerHTML=h;var n=document.querySelectorAll('.sec')[0].querySelectorAll('.stats .num');if(n.length>=4){n[0].textContent=c.dirty;n[1].textContent=c.prog;n[2].textContent=c.done+c.ok;n[3].textContent=D.tk.filter(function(t){return (t.t!='clean'&&t.t!='room')&&t.s!='Kész'}).length}}
+function JLG(){return window.__jlg||((document.getElementById('lang')||{}).value)||'hu'}
+function STL(k){var l=JLG(),key=ST[k][0];return (l!='hu'&&window.T&&T[l]&&T[l][key])||ST[k][1]}
+function FLH(f,n){var l=JLG();if(l=='en')return 'Floor '+f+' · '+n+(n==1?' room':' rooms');if(l=='es')return 'Planta '+f+' · '+n+(n==1?' habitación':' habitaciones');if(l=='uk'){var m=n%10,c=n%100;return 'Поверх '+f+' · '+n+' '+(m==1&&c!=11?'номер':(m>=2&&m<=4&&(c<12||c>14)?'номери':'номерів'))}return f+'. emelet · '+n+' szoba'}
+function board(){var h='',c={dirty:0,prog:0,done:0,ok:0,ooo:0};D.floors.forEach(function(x){h+='<div class="flh">'+FLH(x.f,x.n)+'</div>';for(var i=0;i<x.n;i++){var r=String(x.s+i),k=D.st[r]||0;c[ST[k][0]]++;h+='<div class="card room" onclick="JHO.cyc(\''+r+'\')"><div class="n">'+r+'</div><span class="tag '+ST[k][0]+'" data-t="'+ST[k][0]+'">'+STL(k)+'</span></div>'}});document.getElementById('rooms').innerHTML=h;var n=document.querySelectorAll('.sec')[0].querySelectorAll('.stats .num');if(n.length>=4){n[0].textContent=c.dirty;n[1].textContent=c.prog;n[2].textContent=c.done+c.ok;n[3].textContent=D.tk.filter(function(t){return (t.t!='clean'&&t.t!='room'&&t.t!='spa')&&t.s!='Kész'}).length}}
 function card(t,btn){return '<div class="card tk"><div><b>'+t.r+'</b> – '+t.d+'<br><span class="pr">'+TY[t.t]+' · ● '+t.p+' · '+t.by+'</span>'+(t.s!='Kész'&&t.id>1e12?' <span class="tsla" data-ts="'+t.id+'" data-t="'+t.t+'" data-p="'+t.p+'"></span>':'')+'</div><div><span class="tag '+(t.s=='Kész'?'done':t.s=='Folyamatban'?'prog':'dirty')+'">'+t.s+'</span> '+btn+'</div></div>'}
 function act(t){return t.s=='Kész'?'':'<button class="btn" onclick="JHO.nx('+t.id+')">'+(t.s=='Új'?'Kezdés':'Kész ✓')+'</button>'}
 function lists(){var S=document.querySelectorAll('.sec');
 S[2].innerHTML='<h2>Feladataim – Housekeeping</h2>'+(D.tk.filter(function(t){return t.t=='clean'}).map(function(t){return card(t,act(t))}).join('')||'<p>Nincs feladat.</p>');
-S[1].innerHTML='<h2>Hibajegyek – Services</h2>'+(D.tk.filter(function(t){return (t.t!='clean'&&t.t!='room')}).map(function(t){return card(t,act(t))}).join('')||'<p>Nincs hibajegy.</p>');
-S[4].innerHTML='<h2>Munkáim – Karbantartó</h2>'+(D.tk.filter(function(t){return (t.t!='clean'&&t.t!='room')&&t.s!='Kész'}).map(function(t){return card(t,act(t))}).join('')||'<p>Nincs nyitott munka.</p>');
+S[1].innerHTML='<h2>Hibajegyek – Services</h2>'+(D.tk.filter(function(t){return (t.t!='clean'&&t.t!='room'&&t.t!='spa')}).map(function(t){return card(t,act(t))}).join('')||'<p>Nincs hibajegy.</p>');
+S[4].innerHTML='<h2>Munkáim – Karbantartó</h2>'+(D.tk.filter(function(t){return (t.t!='clean'&&t.t!='room'&&t.t!='spa')&&t.s!='Kész'}).map(function(t){return card(t,act(t))}).join('')||'<p>Nincs nyitott munka.</p>');
 var fo=document.getElementById('foList');if(fo)fo.innerHTML=D.tk.slice().reverse().map(function(t){return card(t,'<select onchange="JHO.ss('+t.id+',this.value)">'+['Új','Folyamatban','Kész'].map(function(s){return '<option'+(s==t.s?' selected':'')+'>'+s+'</option>'}).join('')+'</select><button class="btn" onclick="JHO.del('+t.id+')">✕</button>')}).join('');
 var fl=document.getElementById('flList');if(fl)fl.innerHTML=D.floors.map(function(x,i){return '<div class="row card"><b>'+x.f+'. emelet</b> Szobák: <input type="number" min="1" max="300" value="'+x.n+'" onchange="JHO.fe('+i+',\'n\',this.value)"> Kezdő szám: <input type="number" value="'+x.s+'" onchange="JHO.fe('+i+',\'s\',this.value)"><button class="btn" onclick="JHO.fd('+i+')">Törlés</button></div>'}).join('');
 var rs=document.getElementById('tkR');if(rs)rs.innerHTML=rooms().map(function(r){return '<option>'+r+'</option>'}).join('');
@@ -209,6 +225,7 @@ document.querySelector('main').insertAdjacentHTML('beforeend','<div class="sec o
 var oL=lists;lists=function(){oL();var q=document.getElementById('rsList');if(q)q.innerHTML=D.tk.filter(function(t){return t.t=='room'}).slice().reverse().map(function(t){return card(t,act(t))}).join('')||'<p>Nincs rendelés.</p>';var g=document.getElementById('qrList');if(g&&!g.dataset.n||g&&g.dataset.n!=rooms().join()){g.dataset.n=rooms().join();g.innerHTML=rooms().map(function(r){var u=BASE+'guest.html?r='+r;return '<div class="card" style="text-align:center"><img loading="lazy" style="background:#fff;padding:6px;border-radius:8px;width:120px;height:120px" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent(u)+'"><div class="num" style="font-size:1.3em">'+r+'</div><a href="'+u+'" target="_blank" style="color:#f5d77a;font-size:.8em">vendégoldal megnyitása</a></div>'}).join('')}};
 setInterval(function(){var n=JSON.parse(localStorage.getItem(K)||'null');if(n&&n.tk.length!=D.tk.length){D.tk=n.tk;lists()}},3000);
 
+var _oL=window.L;window.L=function(l){window.__jlg=l;_oL.apply(this,arguments);try{lists()}catch(e){}};
 lists();
 })();
 </script>
@@ -235,6 +252,6 @@ document.getElementById('jsBtn').onclick=jsO;})();</script>
 function f(ms){var m=Math.floor(ms/60000);return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m'}
 function lim(t,p){var b={room:30,clean:45,maint:120,other:240}[t]||120;if(/S\u00fcrg|Magas|Urgent|High/i.test(p))b=Math.min(b,30);return b*60000}
 function u(){var n=Date.now();document.querySelectorAll('.tsla').forEach(function(e){var e0=n-(+e.dataset.ts),L=lim(e.dataset.t,e.dataset.p),r=L-e0;e.className='tsla'+(r<0?' l':r<L/4?' w':'');e.textContent='\u23f1 '+f(e0)+(r<0?' \u00b7 \u26a0 +'+f(-r):' \u00b7 \u23f3 '+f(r))})}
-setInterval(u,1000);u()})();</script><script src="staff-i18n.js"></script><script src="tickets.js"></script><script src="checklist.js"></script><style id="bighero">.hero .vgrid{display:none!important}.hero{position:relative!important;min-height:min(78vh,760px);justify-content:center;overflow:hidden;background:#12040a}.bigv{position:absolute;inset:0;z-index:0;overflow:hidden;background:#12040a}.bigv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.2s ease;will-change:opacity;transform:translateZ(0)}.bigv video.off{opacity:0}.bigv:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(18,4,10,.35),rgba(18,4,10,.55) 75%),linear-gradient(180deg,rgba(18,4,10,0) 70%,#12040a);pointer-events:none}.hero .hero-txt{position:relative;z-index:1;order:1;padding:40px 20px!important;text-shadow:0 2px 14px rgba(0,0,0,.6)}@media(max-width:860px){.hero{min-height:56vh}}</style>
-<script id="bigherojs">(function(){var h=document.querySelector('.hero');if(!h)return;var all=[1,2,3,4,5,6,7,8,9].map(function(i){return'media/t'+i+'.mp4'});var q=[],last='';function nx(){if(!q.length){q=all.slice().sort(function(){return Math.random()-.5});if(q[0]==last)q.push(q.shift())}return last=q.shift()}var b=document.createElement('div');b.className='bigv';var A=[0,1].map(function(i){var v=document.createElement('video');v.muted=true;v.playsInline=true;v.loop=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.setAttribute('aria-hidden','true');if(i)v.className='off';b.appendChild(v);v._ready=false;v.addEventListener('canplaythrough',function(){v._ready=true});return v});h.insertBefore(b,h.firstChild);[].forEach.call(h.querySelectorAll('.vgrid video'),function(v){v.pause();v.removeAttribute('autoplay');v.preload='none'});var c=0,busy=false;function load(v){v._ready=false;v.src=nx();v.load()}A[0].src=nx();A[0].play().catch(function(){});load(A[1]);function swap(){if(busy)return;var o=A[c],n=A[1-c];if(!n._ready){setTimeout(swap,400);return}busy=true;try{n.currentTime=0}catch(e){}var go=function(){n.removeEventListener('playing',go);requestAnimationFrame(function(){n.classList.remove('off');o.classList.add('off');c=1-c;setTimeout(function(){o.pause();load(o);busy=false;setTimeout(swap,5000)},1300)})};n.addEventListener('playing',go);n.play().catch(function(){n.removeEventListener('playing',go);busy=false;setTimeout(swap,1000)})}setTimeout(swap,5000)})();</script>
+setInterval(u,1000);u()})();</script><script src="staff-i18n.js"></script><script src="tickets.js"></script><script src="checklist.js"></script><script src="chatbot.js"></script>
+
 </body></html>
