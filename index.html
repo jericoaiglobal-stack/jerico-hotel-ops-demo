@@ -222,7 +222,7 @@ lists();
 #jsM .r{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}#jsM button{padding:10px 16px;border-radius:10px;border:1px solid #d4af37;background:#d4af37;color:#2a0a0e;font-weight:700;cursor:pointer}#jsM button.g{background:transparent;color:#f5d77a}</style>
 <button id="jsBtn">⚙️ Szálloda adatai</button>
 <div id="jsM"><div class="b"><h3>⚙️ Szálloda adatai – vendégoldal és AI-asszisztens</h3><div id="jsF"></div>
-<label>Szobaszerviz-menü (soronként: név; ár Ft)</label><textarea id="jsMenu" rows="7"></textarea>
+<label>Szobaszerviz-menü (soronként: név; ár Ft)</label><small style="display:block;opacity:.8;margin:-2px 0 6px">Új tétel: új sor · törlés: sor törlése · fordítás (opcionális): <code>név; ár; en=Name; de=Name; ja=名前</code>. Az alap tételek mind a 19 nyelven automatikusan lefordulnak; fordítás nélkül a beírt név jelenik meg.</small><textarea id="jsMenu" rows="9"></textarea>
 <div class="r"><button class="g" onclick="jsC()">Mégse</button><button onclick="jsS()">Mentés</button></div><p id="jsOk" style="color:#9be29b;display:none">✔ Elmentve – a vendégoldal és az asszisztens már ezekből válaszol.</p></div></div>
 <script>(function(){var DEF={wifi:'Jerico-Guest',pass:'jerico2026',bar:'10:00–24:00',rest:'12:00–22:00',bf:'07:00–10:30',spa:'09:00–20:00',co:'11:00',ci:'14:00',rec:'0–24',tel:'9',park:'5000 Ft'};
 var L=[['wifi','Wi-Fi hálózat neve'],['pass','Wi-Fi jelszó'],['bar','Bár nyitvatartás'],['rest','Étterem nyitvatartás'],['bf','Reggeli'],['spa','Wellness / medence'],['ci','Bejelentkezés'],['co','Kijelentkezés'],['rec','Recepció nyitva'],['tel','Recepció mellék'],['park','Parkolás díja']];
