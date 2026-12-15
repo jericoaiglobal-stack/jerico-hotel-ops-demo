@@ -39,4 +39,7 @@ window.__tkxT=t;lbl();setInterval(function(){if(m.style.display=='flex'&&tab=='b
 
 ;(function(){function d(ms){ms=Math.abs(ms);var m=Math.floor(ms/6e4),h=Math.floor(m/60);return(h?h+'h ':'')+(m%60)+'m'}
 function u(){var L=window.__tkxT?window.__tkxT():null;document.querySelectorAll('.tkx-sla').forEach(function(el){var a=+el.dataset.at,du=+el.dataset.due,n=Date.now(),o=el.dataset.open=='1';if(!L)return;var s='\u23f1 '+(L.el||'Elapsed')+': '+d(n-a);if(o){var r=du-n;if(r<0){s+=' \u00b7 '+(L.ov||'Overdue')+': '+d(r);el.className='tkx-sla late'}else{s+=' \u00b7 '+(L.rem||'Remaining')+': '+d(r);el.className='tkx-sla';el.style.color=r<36e5*0.25?'#ffb347':''}}el.textContent=s})}
-setInterval(u,1000);new MutationObserver(u).observe(document.body,{childList:true,subtree:true});u()})();
+setInterval(u,1000);new MutationObserver(u).observe(document.body,{childList:true,subtree:true});u()
+/* live refresh: re-render open window on remote change, never while typing */
+(function(){var M=function(){return document.getElementById('tkx-m')},dirty=false,pend=false,_r=render;render=function(){dirty=false;pend=false;return _r.apply(this,arguments)};document.addEventListener('input',function(ev){var mm=M();if(mm&&mm.contains(ev.target))dirty=true},true);function busy(){var mm=M(),a=document.activeElement;return dirty||(a&&mm&&mm.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))}function go(){var mm=M();if(!mm||mm.style.display!='flex'){dirty=false;pend=false;return}if(busy()){pend=true;return}render()}window.addEventListener('jho:sync',go);document.addEventListener('focusout',function(){if(pend)setTimeout(function(){if(!dirty)go()},300)},true)})();
+})();

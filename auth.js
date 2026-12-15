@@ -62,7 +62,7 @@ function syncHotel(){return sb.from('hotel_state').select('data').eq('hotel_id',
  // first device of a new hotel: upload what is shown now
  var empty=!data||!Object.keys(data).length;if(empty){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(KEYS.test(k))push(k)}}
  if(chan)sb.removeChannel(chan);
- chan=sb.channel('hs-'+CUR.hotel_id).on('postgres_changes',{event:'*',schema:'public',table:'hotel_state',filter:'hotel_id=eq.'+CUR.hotel_id},function(p){if(!p.new||(ME&&p.new.updated_by===ME.id))return;if(apply(p.new.data)&&window.JHO_RELOAD)JHO_RELOAD()}).subscribe();
+ chan=sb.channel('hs-'+CUR.hotel_id).on('postgres_changes',{event:'*',schema:'public',table:'hotel_state',filter:'hotel_id=eq.'+CUR.hotel_id},function(p){if(!p.new||(ME&&p.new.updated_by===ME.id))return;if(apply(p.new.data)){if(window.JHO_RELOAD)JHO_RELOAD();try{window.dispatchEvent(new Event('jho:sync'))}catch(e){}}}).subscribe();
 })}
 /* ---- roles → visible team areas ---- */
 var AREAS={manager:['hk','sv','fo'],hk_lead:['hk'],housekeeper:['hk'],mt_lead:['sv'],technician:['sv'],fo_lead:['fo'],reception:['fo'],dispatcher:['fo']};

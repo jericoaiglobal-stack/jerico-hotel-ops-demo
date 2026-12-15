@@ -42,4 +42,7 @@ if(a=='save'){if(!rm.trim()){alert(t().need);return}var hs=ld();hs.unshift({r:rm
 function lbl(){b.textContent=t().btn}
 b.onclick=function(){render();m.style.display='flex'};
 var lg=document.getElementById('lang');if(lg)lg.addEventListener('change',function(){lbl();if(m.style.display=='flex')render()});
-lbl()})();
+lbl()
+/* live refresh: re-render open window on remote change, never while typing */
+(function(){var M=function(){return m},dirty=false,pend=false,_r=render;render=function(){dirty=false;pend=false;return _r.apply(this,arguments)};document.addEventListener('input',function(ev){var mm=M();if(mm&&mm.contains(ev.target))dirty=true},true);function busy(){var mm=M(),a=document.activeElement;return dirty||(a&&mm&&mm.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))}function go(){var mm=M();if(!mm||mm.style.display!='flex'){dirty=false;pend=false;return}if(busy()){pend=true;return}render()}window.addEventListener('jho:sync',go);document.addEventListener('focusout',function(){if(pend)setTimeout(function(){if(!dirty)go()},300)},true)})();
+})();
