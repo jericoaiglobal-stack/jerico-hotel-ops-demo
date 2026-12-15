@@ -34,7 +34,7 @@ textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.08);borde
 var r=(new URLSearchParams(location.search).get('r'))||'101';document.getElementById('rn').textContent=r;
 var CL=['Teljes takarítás','Törölközőcsere','Ágyneműcsere','Extra párna / takaró','Pipereáru utántöltés','Kérem, most ne zavarjanak'];
 var MT=['Csöpög a csap / vízprobléma','Nem működik a klíma / fűtés','Világítás nem működik','TV / Wi-Fi hiba','Ajtó / zár probléma','Egyéb hiba'];
-var MN=[['☕ Eszpresszó',900],['☕ Cappuccino',1200],['🫖 Tea',800],['🥐 Croissant',900],['🍳 Reggeli tál',4500],['🥪 Szendvics',2900],['🍷 Pohár bor',2200],['💧 Ásványvíz',700]];
+var MN=[['☕ Eszpresszó',900],['☕ Cappuccino',1200],['🫖 Tea',800],['🥐 Croissant',900],['🍳 Reggeli tál',4500],['🥪 Szendvics',2900],['🍷 Pohár bor',2200],['💧 Ásványvíz',700]];try{var _cm=JSON.parse(localStorage.getItem('jho_menu')||'null');if(_cm&&_cm.length)MN=_cm.map(function(x){return [x.n,x.p]})}catch(e){}
 var sel='',ch={},qt={};
 function opts(id,a){document.getElementById(id).innerHTML=a.map(function(x,i){return '<label class="it"><span>'+x+'</span><input type="checkbox" onchange="ch[\''+id+i+'\']=this.checked?\''+x+'\':0"></label>'}).join('')}
 opts('ocl',CL);opts('omt',MT);
