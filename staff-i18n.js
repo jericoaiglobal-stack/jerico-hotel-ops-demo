@@ -1,6 +1,9 @@
 /* Jerico Hotel Ops – staff UI translations (hu/en/uk/es) */
 (function(){
 var D={
+"Piszkos":["Dirty","Брудний","Sucia"],"Takarítás alatt":["Being cleaned","Прибирається","En limpieza"],"Kész":["Done","Готово","Lista"],"Ellenőrzött":["Inspected","Перевірено","Revisada"],"Nem kiadható":["Out of order","Не здається","Fuera de servicio"],"Nyitott hiba":["Open issues","Відкриті несправності","Averías abiertas"],
+"✓ 4 nyelv":["✓ 4 languages","✓ 4 мови","✓ 4 idiomas"],"✓ Housekeeping + Services külön":["✓ Housekeeping + Services separate","✓ Housekeeping + Services окремо","✓ Housekeeping + Services por separado"],"✓ EU-s szerver, GDPR":["✓ EU server, GDPR","✓ Сервер у ЄС, GDPR","✓ Servidor en la UE, RGPD"],
+". emelet · ":[". floor · ",". поверх · ",". planta · "]," szoba":[" rooms"," номерів"," habitaciones"],
 "Recepció":["Reception","Рецепція","Recepción"],
 "Diszpécser":["Dispatcher","Диспетчер","Despachador"],
 "Vezető":["Manager","Керівник","Gerente"],
@@ -70,7 +73,7 @@ var D={
 };
 var IX={en:0,uk:1,es:2},cur='hu',keys=Object.keys(D).sort(function(a,b){return b.length-a.length});
 function tr(s){var t=s.trim();if(!t)return s;var i=IX[cur];if(D[t])return s.replace(t,D[t][i]);var o=s;keys.forEach(function(k){if(k.length>3&&o.indexOf(k)>=0)o=o.split(k).join(D[k][i])});return o}
-function walk(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n;while(n=w.nextNode()){var p=n.parentNode;if(!p||p.closest&&p.closest('script,style,[data-t]'))continue;if(n.__hu===undefined)n.__hu=n.nodeValue;var v=cur=='hu'?n.__hu:tr(n.__hu);if(n.nodeValue!==v)n.nodeValue=v}
+function walk(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n;while(n=w.nextNode()){var p=n.parentNode;if(!p||p.closest&&p.closest('script,style'))continue;if(p.closest&&p.closest('[data-t]')&&!D[(n.__hu!==undefined?n.__hu:n.nodeValue).trim()])continue;if(n.__hu===undefined)n.__hu=n.nodeValue;var v=cur=='hu'?n.__hu:tr(n.__hu);if(n.nodeValue!==v)n.nodeValue=v}
 (root.querySelectorAll?root.querySelectorAll('[placeholder]'):[]).forEach(function(e){if(e.__hp===undefined)e.__hp=e.placeholder;e.placeholder=cur=='hu'?e.__hp:tr(e.__hp)})}
 function run(){mo.disconnect();walk(document.body);mo.observe(document.body,{childList:true,subtree:true})}
 var mo=new MutationObserver(function(){run()});
